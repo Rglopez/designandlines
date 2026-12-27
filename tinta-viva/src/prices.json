@@ -1,0 +1,10 @@
+{
+  "styles": {
+    "grises": { "linea": 10, "medio": 15, "completo": 20 },
+    "tinta": { "busto": 40, "medio": 50, "completo": 80 },
+    "plano": { "busto": 20, "medio": 25, "completo": 40 },
+    "color": { "busto": 100, "medio": 180, "completo": 250 }
+  },
+  "extraFactor": 0.7,
+  "complex": [10, 15]
+}

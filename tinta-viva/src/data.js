@@ -33,7 +33,7 @@ export const HERO = [hero('h5', 'Afiche de Suspiria', 'Suspiria poster'), hero('
 export const STYLES = Object.fromEntries(Object.entries(prices.styles).map(([k, sizes]) => [k, { img: `${base}${k === 'color' ? 'portada' : k}.webp`, sizes }]))
 export const EXTRA_FACTOR = prices.extraFactor // cada personaje extra: 30 % menos
 export const COMPLEX = prices.complex
-export const MAIL = 'rglopez27@gmail.com'
+export const MAIL = 'contact@designandlines.net'
 // Pedidos: casilla que los recibe y dirección del programa de Google (google/pedidos.gs).
 // Sin dirección, el formulario usa encargo.php.
 export const MAIL_PEDIDOS = 'contact@designandlines.net'

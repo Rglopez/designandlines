@@ -1,8 +1,8 @@
 <?php
 // Recibe los pedidos del formulario y los envía por correo. Requiere PHP 7.2 o superior con mail() activo.
 // ---- Configuración ----
-const DESTINO   = 'rglopez27@gmail.com';         // quién recibe los pedidos
-const REMITENTE = 'contact@designandlines.com'; // debe ser una casilla de tu propio dominio
+const DESTINO   = 'contact@designandlines.net'; // quién recibe los pedidos
+const REMITENTE = 'contact@designandlines.net'; // debe ser una casilla de tu propio dominio
 const MAX_POR_HORA = 5;                         // pedidos por visitante
 // -----------------------
 
@@ -75,7 +75,7 @@ $formatos = ['linea' => 'Solo línea', 'busto' => 'Busto', 'medio' => 'Medio cue
 $nEstilo  = $estilos[$estilo] ?? $estilo;
 $nFormato = $formatos[$formato] ?? $formato;
 $cuerpo = implode("\n", [
-    'Nuevo pedido desde designandlines.com', '',
+    'Nuevo pedido desde designandlines.net', '',
     "Nombre: $nombre", "Correo: $correo", 'Idioma: ' . ($texto('lang') === 'en' ? 'inglés' : 'español'), '',
     "Estilo: $nEstilo", "Formato: $nFormato", 'Personajes extra: ' . $extra,
     'Armadura o vestuario complejo: ' . ($complejo ? 'sí' : 'no'), "Total estimado: $total (sin comisión de PayPal)", '',

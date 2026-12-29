@@ -34,6 +34,10 @@ export const STYLES = Object.fromEntries(Object.entries(prices.styles).map(([k, 
 export const EXTRA_FACTOR = prices.extraFactor // cada personaje extra: 30 % menos
 export const COMPLEX = prices.complex
 export const MAIL = 'rglopez27@gmail.com'
+// Pedidos: casilla que los recibe y dirección del programa de Google (google/pedidos.gs).
+// Sin dirección, el formulario usa encargo.php.
+export const MAIL_PEDIDOS = 'contact@designandlines.net'
+export const PEDIDOS_URL = import.meta.env.VITE_PEDIDOS_URL || ''
 export function quote({ style, size, extra, complex }) {
   const b = STYLES[style].sizes[size]
   const sum = b + extra * b * EXTRA_FACTOR

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import gsap from 'gsap'
 import InkReveal from './vendor/InkReveal.tsx'
-import { STYLES, MAIL, quote } from './data.js'
+import { STYLES, MAIL_PEDIDOS as MAIL, PEDIDOS_URL, quote } from './data.js'
 
 const money = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(2))
 export default function Order({ t, lang, style, setStyle }) {
@@ -43,14 +43,15 @@ export default function Order({ t, lang, style, setStyle }) {
     setBusy(true); setCopied(null)
     let result = 'fail', bad = null
     try {
-      const r = await fetch(import.meta.env.BASE_URL + 'encargo.php', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(20000),
+      const r = await fetch(PEDIDOS_URL || import.meta.env.BASE_URL + 'encargo.php', {
+        // Google no responde la consulta previa de CORS: con text/plain el navegador no la hace
+        method: 'POST', headers: { 'Content-Type': PEDIDOS_URL ? 'text/plain;charset=utf-8' : 'application/json' }, signal: AbortSignal.timeout(30000),
         body: JSON.stringify({ style, size: sz, extra, complex, lang, desc: f.desc, name: f.name, mail: f.mail, web: trap.current?.value || '' }),
       })
       const j = await r.json()
       if (r.ok && j.ok === true) result = 'ok'
-      else if (r.status === 429) result = 'limit'
-      else if (r.status === 422) bad = (j.campos || []).filter((k) => o.err[k])
+      else if (j.error === 'limite') result = 'limit'
+      else if (j.error === 'campos') bad = (j.campos || []).filter((k) => o.err[k])
     } catch {} // sin conexión o respuesta inesperada: se ofrece el correo
     setBusy(false)
     if (bad?.length) { setDone(null); setErr(Object.fromEntries(bad.map((k) => [k, o.err[k]]))); setTimeout(() => root.current?.querySelector(`[name=${bad[0]}]`)?.focus(), 0); return }

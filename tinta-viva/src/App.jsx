@@ -41,7 +41,7 @@ export default function App() {
     return () => { gsap.ticker.remove(tick); l.destroy(); lenis.current = null }
   }, [])
 
-  // Enlaces directos: designandlines.com/#encargar
+  // Enlaces directos: designandlines.net/#encargar
   useEffect(() => { const id = location.hash.slice(1); if (!['obra', 'sobre', 'encargar'].includes(id)) return; const k = setTimeout(goTo(id), 500); return () => clearTimeout(k) }, [])
 
   const goTo = (id) => (e) => {

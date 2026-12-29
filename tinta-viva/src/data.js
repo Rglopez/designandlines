@@ -37,7 +37,7 @@ export const MAIL = 'rglopez27@gmail.com'
 // Pedidos: casilla que los recibe y dirección del programa de Google (google/pedidos.gs).
 // Sin dirección, el formulario usa encargo.php.
 export const MAIL_PEDIDOS = 'contact@designandlines.net'
-export const PEDIDOS_URL = import.meta.env.VITE_PEDIDOS_URL || ''
+export const PEDIDOS_URL = import.meta.env.VITE_PEDIDOS_URL || 'https://script.google.com/macros/s/AKfycbw8Suo-ti5GvxIXwBq-65jKSt_sl8rmYh7ZxzflwaVFBOO8dmg5UHqKP5bgw2OzONpo/exec'
 export function quote({ style, size, extra, complex }) {
   const b = STYLES[style].sizes[size]
   const sum = b + extra * b * EXTRA_FACTOR

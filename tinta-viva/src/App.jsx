@@ -71,7 +71,7 @@ export default function App() {
       <footer className="foot">
         <img src={firma} alt="R.G. López" width="311" height="227" />
         <div>
-          <p>Design &amp; Lines. {t.foot}, San Antonio, Chile.</p>
+          <p>Design &amp; Lines. {t.foot}, Chile.</p>
           <p className="foot-links">
             <a href="mailto:rglopez27@gmail.com">rglopez27@gmail.com</a>
             <a href="https://www.instagram.com/rglopez27/" target="_blank" rel="noreferrer">Instagram</a>

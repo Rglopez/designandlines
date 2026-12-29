@@ -9,9 +9,9 @@ export const T = {
     cats: { picks: 'Selección', tinta: 'Tinta', digital: 'Digital', comic: 'Cómic', acuarela: 'Acuarela y óleo', boceto: 'Boceto' }, filter: 'Filtrar obra',
     lb: { close: 'Cerrar', prev: 'Anterior', next: 'Siguiente', ink: 'Ver en tinta', color: 'Ver en color', order: 'Encargar algo así', of: 'de' },
     about: {
-      h: 'Crecí en San Antonio, un puerto en la costa central de Chile.', p1: 'Dibujo desde niño, con la televisión y los dibujos animados como primeros maestros. La cercanía del mar se quedó en mi trabajo, igual que las aves que viven ahí.',
-      h2: 'Estudié ilustración y me hice diseñador gráfico.', p2: 'Nunca dejé de dibujar. Hoy vuelvo a poner mis dibujos al frente, porque nunca es tarde para empezar de nuevo.',
-      h3: 'Miro mucho a Corben, Kirby y Akiman.', p3: 'También a Adam Hughes. De los autores estadounidenses y japoneses aprendí lo que más me interesa hoy: la tinta y la imagen pintada.', ig: 'Más dibujos en Instagram', region: 'Aves de Chile y biografía, se recorre en horizontal',
+      h: 'Dibujo desde que tengo memoria.', p1: 'Pasaba horas copiando monos de la tele. Crecí cerca del mar, y por eso en mis dibujos se cuelan tantas aves.',
+      h2: 'Soy ilustrador y diseñador gráfico.', p2: 'Estudié ilustración, el diseño me dio trabajo y seguí dibujando igual. Hoy vuelvo a lo que más me gusta.',
+      h3: 'Mis inspiraciones son Richard Corben, Jack Kirby y Akira Yasuda, entre otros.', p3: 'Vuelvo a sus dibujos cada vez que me trabo con uno mío.', ig: 'Más dibujos en Instagram', region: 'Aves de Chile y biografía, se recorre en horizontal',
     },
     o: {
       h: 'Encarga tu ilustración', p: 'Elige cómo la quieres y verás el precio al instante. Te respondo por correo para confirmar los detalles.',
@@ -37,9 +37,9 @@ export const T = {
     cats: { picks: 'Selection', tinta: 'Ink', digital: 'Digital', comic: 'Comics', acuarela: 'Watercolor and oil', boceto: 'Sketches' }, filter: 'Filter work',
     lb: { close: 'Close', prev: 'Previous', next: 'Next', ink: 'See it in ink', color: 'See it in color', order: 'Commission one like this', of: 'of' },
     about: {
-      h: 'I grew up in San Antonio, a port on the central coast of Chile.', p1: 'I have drawn since I was a kid, with television and cartoons as my first teachers. Living near the sea stayed in my work, and so did the birds that live there.',
-      h2: 'I studied illustration and became a graphic designer.', p2: 'I never stopped drawing. Now I am putting my drawings first again, because it is never too late for a new beginning.',
-      h3: 'I look at Corben, Kirby and Akiman a lot.', p3: 'Adam Hughes too. American and Japanese artists taught me what interests me most today: ink and painted images.', ig: 'More drawings on Instagram', region: 'Birds of Chile and biography, scrolls sideways',
+      h: 'I’ve been drawing for as long as I can remember.', p1: 'I spent hours copying cartoons off the TV. I grew up near the sea, which is why so many birds end up in my drawings.',
+      h2: 'I’m an illustrator and graphic designer.', p2: 'I studied illustration, design gave me work, and I kept drawing anyway. Now I’m back to what I like most.',
+      h3: 'My inspirations are Richard Corben, Jack Kirby and Akira Yasuda, among others.', p3: 'I go back to their drawings every time I get stuck on one of mine.', ig: 'More drawings on Instagram', region: 'Birds of Chile and biography, scrolls sideways',
     },
     o: {
       h: 'Commission your illustration', p: 'Choose how you want it and see the price right away. I’ll reply by email to confirm the details.',

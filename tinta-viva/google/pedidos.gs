@@ -1,10 +1,10 @@
 /**
  * Recibe los pedidos de designandlines.net y los envía por correo.
- * Se instala en script.google.com con la cuenta de empresa. Pasos en README.md.
+ * Se instala en script.google.com con tu cuenta de Google. Pasos en README.md.
  */
 
 // ---- Configuración ----
-const DESTINO = 'contact@designandlines.net'; // quién recibe los pedidos
+const DESTINO = 'TU_CORREO'; // quién recibe los pedidos. Escríbelo solo en script.google.com: este archivo es público
 const MAX_POR_CLIENTE = 5;                    // por hora y correo de cliente
 const MAX_TOTAL = 40;                         // por hora, entre todos
 // Las mismas tarifas que src/prices.json. Si cambias unas, cambia las otras.

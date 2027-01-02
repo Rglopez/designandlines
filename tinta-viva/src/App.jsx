@@ -73,7 +73,6 @@ export default function App() {
         <div>
           <p>Design &amp; Lines. {t.foot}, Chile.</p>
           <p className="foot-links">
-            <a href="mailto:contact@designandlines.net">contact@designandlines.net</a>
             <a href="https://www.instagram.com/rglopez27/" target="_blank" rel="noreferrer">Instagram</a>
             <a href="https://twitter.com/RGLopez098" target="_blank" rel="noreferrer">X</a>
             <a href="#inicio" onClick={goTo('inicio')}>{t.top}</a>

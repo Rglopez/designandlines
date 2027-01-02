@@ -33,10 +33,9 @@ export const HERO = [hero('h5', 'Afiche de Suspiria', 'Suspiria poster'), hero('
 export const STYLES = Object.fromEntries(Object.entries(prices.styles).map(([k, sizes]) => [k, { img: `${base}${k === 'color' ? 'portada' : k}.webp`, sizes }]))
 export const EXTRA_FACTOR = prices.extraFactor // cada personaje extra: 30 % menos
 export const COMPLEX = prices.complex
-export const MAIL = 'contact@designandlines.net'
-// Pedidos: casilla que los recibe y dirección del programa de Google (google/pedidos.gs).
+export const INSTAGRAM = 'https://www.instagram.com/rglopez27/'
+// Pedidos: dirección del programa de Google (google/pedidos.gs). El correo que los recibe solo se escribe allí.
 // Sin dirección, el formulario usa encargo.php.
-export const MAIL_PEDIDOS = 'contact@designandlines.net'
 export const PEDIDOS_URL = import.meta.env.VITE_PEDIDOS_URL || 'https://script.google.com/macros/s/AKfycbw8Suo-ti5GvxIXwBq-65jKSt_sl8rmYh7ZxzflwaVFBOO8dmg5UHqKP5bgw2OzONpo/exec'
 export function quote({ style, size, extra, complex }) {
   const b = STYLES[style].sizes[size]

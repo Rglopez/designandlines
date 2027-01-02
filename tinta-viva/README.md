@@ -8,9 +8,9 @@ Portafolio y configurador de comisiones de Design & Lines. React, GSAP, Lenis y 
 
 ## Pedidos
 
-El formulario manda los pedidos a un programa de Google Apps Script (`google/pedidos.gs`), que los envía a contact@designandlines.net.
+El formulario manda los pedidos a un programa de Google Apps Script (`google/pedidos.gs`), que los envía por correo. La casilla que los recibe (`DESTINO`) se escribe solo en script.google.com: este repositorio es público.
 
-1. Con la cuenta de empresa, crea un proyecto en script.google.com y pega `google/pedidos.gs` y `google/appsscript.json`.
+1. Con tu cuenta de Google, crea un proyecto en script.google.com y pega `google/pedidos.gs` y `google/appsscript.json`. Cambia `TU_CORREO` por tu correo.
 2. Ejecuta `probar` y autoriza el permiso de enviar correos. Llega un pedido de prueba.
 3. Implementar > Nueva implementación > Aplicación web. Ejecutar como: tú. Acceso: cualquier usuario.
 4. Copia la dirección terminada en `/exec` a `PEDIDOS_URL` en `src/data.js` y compila.

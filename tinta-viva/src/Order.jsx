@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import gsap from 'gsap'
 import InkReveal from './vendor/InkReveal.tsx'
-import { STYLES, MAIL_PEDIDOS as MAIL, PEDIDOS_URL, quote } from './data.js'
+import { STYLES, INSTAGRAM, PEDIDOS_URL, quote } from './data.js'
 
 const money = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(2))
 export default function Order({ t, lang, style, setStyle }) {
@@ -52,14 +52,13 @@ export default function Order({ t, lang, style, setStyle }) {
       if (r.ok && j.ok === true) result = 'ok'
       else if (j.error === 'limite') result = 'limit'
       else if (j.error === 'campos') bad = (j.campos || []).filter((k) => o.err[k])
-    } catch {} // sin conexión o respuesta inesperada: se ofrece el correo
+    } catch {} // sin conexión o respuesta inesperada: se ofrece copiar el pedido y enviarlo por Instagram
     setBusy(false)
     if (bad?.length) { setDone(null); setErr(Object.fromEntries(bad.map((k) => [k, o.err[k]]))); setTimeout(() => root.current?.querySelector(`[name=${bad[0]}]`)?.focus(), 0); return }
     setDone(result)
   }
-  const mailto = `mailto:${MAIL}?subject=${encodeURIComponent(`${o.subject}: ${o.styles[style][0]}, ${o.sizes[sz]}`)}&body=${encodeURIComponent(text)}`
   const restart = () => { setF({ ...f, desc: '' }); setDone(null) }
-  useEffect(() => { if (done) { doneRef.current.focus({ preventScroll: true }); doneRef.current.scrollIntoView({ block: 'center' }) } }, [done])
+  useEffect(() => { if (done) { doneRef.current.focus({ preventScroll: true }); doneRef.current.scrollIntoView({ block: 'start' }) } }, [done])
   const copy = async () => { try { await navigator.clipboard.writeText(text); setCopied(true) } catch { setCopied(false) } }
   const field = (k) => ({ name: k, id: 'f-' + k, maxLength: { desc: 5000, name: 100, mail: 254 }[k], value: f[k], onChange: (e) => { setF({ ...f, [k]: e.target.value }); if (err[k]) setErr({ ...err, [k]: undefined }) }, 'aria-invalid': !!err[k], 'aria-describedby': err[k] ? 'e-' + k : undefined })
   const bad = (k) => err[k] && <span className="err" id={'e-' + k}>{err[k]}</span>
@@ -75,12 +74,11 @@ export default function Order({ t, lang, style, setStyle }) {
         {done ? (
           <div className="done" ref={doneRef} tabIndex={-1}>
             <h3>{{ ok: o.doneH, fail: o.failH, limit: o.limitH }[done]}</h3>
-            <p>{{ ok: o.doneP, fail: o.failP, limit: o.limitP }[done]} <a className="link" href={done === 'ok' ? 'mailto:' + MAIL : mailto}>{MAIL}</a>.</p>
+            <p>{{ ok: o.doneP, fail: o.failP, limit: o.limitP }[done]}{done !== 'ok' && <> <a className="link" href={INSTAGRAM} target="_blank" rel="noreferrer">Instagram</a>.</>}</p>
             <pre>{text}</pre>
             <p className="done-act">
               {done === 'ok' && <button type="button" className="btn inv" onClick={restart}>{o.again}</button>}
               {done === 'fail' && <button type="button" className="btn inv" disabled={busy} onClick={send}>{busy ? o.sending : o.retry}</button>}
-              {done !== 'ok' && <a className="link" href={mailto}>{o.byMail}</a>}
               {done !== 'ok' && <button type="button" className="link" onClick={copy}>{copied ? o.copied : o.copy}</button>}
               {done !== 'ok' && <button type="button" className="link" onClick={() => setDone(null)}>{o.edit}</button>}
             </p>
@@ -126,7 +124,7 @@ function Total({ lo, hi }) {
   const text = (a, b) => `$${money(a)}${b !== a ? '–' + money(b) : ''}`
   useEffect(() => {
     const fast = matchMedia('(prefers-reduced-motion: reduce)').matches
-    const tw = gsap.to(v.current, { lo, hi, duration: fast ? 0 : 0.5, ease: 'power2.out', onUpdate: () => { el.current.textContent = text(Math.round(v.current.lo), Math.round(v.current.hi)) }, onComplete: () => { el.current.textContent = text(lo, hi) } })
+    const tw = gsap.to(v.current, { lo, hi, duration: fast ? 0 : 0.5, ease: 'power2.out', onUpdate: () => { if (el.current) el.current.textContent = text(Math.round(v.current.lo), Math.round(v.current.hi)) }, onComplete: () => { if (el.current) el.current.textContent = text(lo, hi) } })
     return () => tw.kill()
   }, [lo, hi])
   return <><span className="sum" ref={el} aria-hidden="true" /><span className="sr" role="status">{text(lo, hi)} USD</span></>

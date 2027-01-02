@@ -1,8 +1,8 @@
 <?php
 // Recibe los pedidos del formulario y los envía por correo. Requiere PHP 7.2 o superior con mail() activo.
 // ---- Configuración ----
-const DESTINO   = 'contact@designandlines.net'; // quién recibe los pedidos
-const REMITENTE = 'contact@designandlines.net'; // debe ser una casilla de tu propio dominio
+const DESTINO   = 'TU_CORREO'; // quién recibe los pedidos
+const REMITENTE = 'TU_CORREO'; // debe ser una casilla de tu propio dominio
 const MAX_POR_HORA = 5;                         // pedidos por visitante
 // -----------------------
 

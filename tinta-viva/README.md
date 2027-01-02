@@ -8,15 +8,12 @@ Portafolio y configurador de comisiones de Design & Lines. React, GSAP, Lenis y 
 
 ## Pedidos
 
-El formulario manda los pedidos a un programa de Google Apps Script (`google/pedidos.gs`), que los envía por correo. La casilla que los recibe (`DESTINO`) se escribe solo en script.google.com: este repositorio es público.
+El formulario manda los pedidos a Formspree, que los reenvía por correo. La casilla que los recibe se configura solo en formspree.io: este repositorio es público.
 
-1. Con tu cuenta de Google, crea un proyecto en script.google.com y pega `google/pedidos.gs` y `google/appsscript.json`. Cambia `TU_CORREO` por tu correo.
-2. Ejecuta `probar` y autoriza el permiso de enviar correos. Llega un pedido de prueba.
-3. Implementar > Nueva implementación > Aplicación web. Ejecutar como: tú. Acceso: cualquier usuario.
-4. Copia la dirección terminada en `/exec` a `PEDIDOS_URL` en `src/data.js` y compila.
+La dirección del formulario está en `PEDIDOS_URL`, en `src/data.js`. Para probar sin enviar pedidos reales, define `VITE_PEDIDOS_URL`.
+El plan gratuito admite 50 pedidos al mes.
 
-Si cambias `src/prices.json`, cambia también `PRECIOS` en `google/pedidos.gs` y publica una versión nueva de la implementación.
-Sin `PEDIDOS_URL`, el formulario usa `public/encargo.php`, para un hosting con PHP 7.2 o superior.
+Alternativas sin uso: `google/pedidos.gs` (Google Apps Script) y `public/encargo.php` (hosting con PHP). Cada una espera otro formato de datos: para usarlas hay que adaptar `send` en `src/Order.jsx`.
 
 Dónde cambiar cosas: precios en `src/prices.json`, obras en `src/data.js`, textos en `src/i18n.js`.
 `src/vendor/InkReveal.tsx` es un componente MIT de 21st.dev (ryanonline1234/ink-reveal).

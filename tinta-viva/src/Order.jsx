@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import gsap from 'gsap'
 import InkReveal from './vendor/InkReveal.tsx'
 import { STYLES, INSTAGRAM, PEDIDOS_URL, quote } from './data.js'
+import { T } from './i18n.js'
 
 const money = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(2))
 export default function Order({ t, lang, style, setStyle }) {
@@ -43,15 +44,21 @@ export default function Order({ t, lang, style, setStyle }) {
     setBusy(true); setCopied(null)
     let result = 'fail', bad = null
     try {
-      const r = await fetch(PEDIDOS_URL || import.meta.env.BASE_URL + 'encargo.php', {
-        // Google no responde la consulta previa de CORS: con text/plain el navegador no la hace
-        method: 'POST', headers: { 'Content-Type': PEDIDOS_URL ? 'text/plain;charset=utf-8' : 'application/json' }, signal: AbortSignal.timeout(30000),
-        body: JSON.stringify({ style, size: sz, extra, complex, lang, desc: f.desc, name: f.name, mail: f.mail, web: trap.current?.value || '' }),
+      // Siempre en español, sin importar el idioma de la web: así llega el correo
+      const es = T.es.o
+      const total = `${money(lo)}${hi !== lo ? '-' + money(hi) : ''} USD`
+      const r = await fetch(PEDIDOS_URL, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout(30000),
+        body: JSON.stringify({
+          _subject: `Encargo: ${es.styles[style][0]}, ${es.sizes[sz]}, ${total}`, _gotcha: trap.current?.value || '',
+          name: f.name.trim(), email: f.mail.trim(), Idioma: lang === 'en' ? 'inglés' : 'español', Estilo: es.styles[style][0], Formato: es.sizes[sz],
+          'Personajes extra': String(extra), 'Armadura o vestuario complejo': complex ? 'sí' : 'no', 'Total estimado': `${total} (sin comisión de PayPal)`, Idea: f.desc.trim(),
+        }),
       })
-      const j = await r.json()
-      if (r.ok && j.ok === true) result = 'ok'
-      else if (j.error === 'limite') result = 'limit'
-      else if (j.error === 'campos') bad = (j.campos || []).filter((k) => o.err[k])
+      const j = await r.json().catch(() => ({ error: true }))
+      if (r.status === 429) result = 'limit'
+      else if (r.ok && !j.error && !j.errors) result = 'ok'
+      else if (j.errors?.some((e) => e.field === 'email')) bad = ['mail']
     } catch {} // sin conexión o respuesta inesperada: se ofrece copiar el pedido y enviarlo por Instagram
     setBusy(false)
     if (bad?.length) { setDone(null); setErr(Object.fromEntries(bad.map((k) => [k, o.err[k]]))); setTimeout(() => root.current?.querySelector(`[name=${bad[0]}]`)?.focus(), 0); return }

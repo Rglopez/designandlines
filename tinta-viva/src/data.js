@@ -34,9 +34,8 @@ export const STYLES = Object.fromEntries(Object.entries(prices.styles).map(([k, 
 export const EXTRA_FACTOR = prices.extraFactor // cada personaje extra: 30 % menos
 export const COMPLEX = prices.complex
 export const INSTAGRAM = 'https://www.instagram.com/rglopez27/'
-// Pedidos: dirección del programa de Google (google/pedidos.gs). El correo que los recibe solo se escribe allí.
-// Sin dirección, el formulario usa encargo.php.
-export const PEDIDOS_URL = import.meta.env.VITE_PEDIDOS_URL || 'https://script.google.com/macros/s/AKfycbw8Suo-ti5GvxIXwBq-65jKSt_sl8rmYh7ZxzflwaVFBOO8dmg5UHqKP5bgw2OzONpo/exec'
+// Pedidos: formulario de Formspree. El correo que los recibe solo se configura en formspree.io.
+export const PEDIDOS_URL = import.meta.env.VITE_PEDIDOS_URL || 'https://formspree.io/f/mppreqnj'
 export function quote({ style, size, extra, complex }) {
   const b = STYLES[style].sizes[size]
   const sum = b + extra * b * EXTRA_FACTOR
